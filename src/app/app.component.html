@@ -1,0 +1,80 @@
+<div class="bingo-app">
+  <div class="main-layout-wrapper">
+    <div class="left-container">
+      <div class="top-control-bar">
+        <!-- <div class="control-group left-controls">
+          <button class="secondary-btn" (click)="undo()" [disabled]="isCalling || !bingoStateService.canUndo()">
+            ↩️ Undo
+          </button>
+          <button class="secondary-btn" (click)="redo()" [disabled]="isCalling || !bingoStateService.canRedo()">
+            ↪️ Redo
+          </button>
+        </div> -->
+
+        <div class="control-group right-controls">
+          <button class="info-btn icon-btn" (click)="toggleAudio()">
+            <img
+              [src]="
+                (isAudioEnabled$ | async)
+                  ? 'assets/icons/audio-svgrepo-com.svg'
+                  : 'assets/icons/audio-off-svgrepo-com.svg'
+              "
+              alt="Toggle Audio"
+              class="icon"
+            />
+          </button>
+          <button class="danger-btn icon-btn" (click)="resetGame()">
+            <img [src]="'assets/icons/reset-svgrepo-com.svg'" alt="Reset" class="icon" />
+          </button>
+
+          <button class="info-btn" (click)="showPatternModal()">
+            <img [src]="'assets/icons/circle-grid-3x3-svgrepo-com.svg'" alt="Reset" class="icon" />
+            Patterns
+          </button>
+
+          <button class="info-btn" (click)="showSelectedPattern()" [disabled]="!selectedPattern">
+            <img [src]="'assets/icons/lock-pattern-svgrepo-com.svg'" alt="Reset" class="icon" />
+            Selected Pattern
+          </button>
+        </div>
+        <div *ngIf="selectedPattern" class="selected-pattern-mini-display">
+          <img [src]="selectedPattern.imagePath" [alt]="selectedPattern.name" />
+        </div>
+      </div>
+      <!-- <h1>B I N G O 🎲</h1> -->
+      <div class="number-container">
+        <div class="display-number-container">
+          <app-number-display [lastNumber]="(bingoState$ | async)?.lastCalledNumber ?? null" [isCalling]="isCalling">
+          </app-number-display>
+        </div>
+
+        <div class="call-next-container">
+          <button
+            class="primary-btn"
+            #nextButton
+            (click)="callNext()"
+            (keydown.enter)="callNext()"
+            tabindex="0" 
+            [disabled]="isCalling || !(bingoState$ | async)?.availableNumbers?.length"
+          >
+            Draw
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-container">
+      <app-bingo-board [state]="bingoState$ | async" (columnToggled)="handleColumnToggle($event)"> </app-bingo-board>
+      <!-- <app-bingo-board [state]="(bingoState$ | async)"></app-bingo-board> -->
+    </div>
+  </div>
+</div>
+
+<app-pattern-modal *ngIf="isPatternModalVisible" (close)="hidePatternModal($event)"> </app-pattern-modal>
+
+<app-show-pattern-modal
+  *ngIf="isShowSelectedPatternModalVisible && selectedPattern"
+  [pattern]="selectedPattern"
+  (close)="hideShowSelectedPatternModal()"
+>
+</app-show-pattern-modal>

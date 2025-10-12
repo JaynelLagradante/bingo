@@ -1,0 +1,7 @@
+# Basic .dockerignore for Angular
+node_modules
+dist
+.git
+.gitignore
+.editorconfig
+.vscode
