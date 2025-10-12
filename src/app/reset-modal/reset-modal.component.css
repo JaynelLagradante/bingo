@@ -1,0 +1,76 @@
+.modal-backdrop {
+  /* Covers the entire viewport */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Semi-transparent dark background */
+  background-color: rgba(0, 0, 0, 0.75);
+
+  /* Centering the content */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* Ensure it's above all other elements */
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+  /* Make the modal large enough for a TV screen */
+  width: 90%;
+  max-width: 500px; /* Max size for a comfortable reading area */
+
+  text-align: center;
+  transform: scale(1); /* Ensures proper scaling */
+}
+
+.modal-content h2 {
+  color: #d32f2f; /* Red color for danger confirmation */
+  margin-bottom: 15px;
+  font-size: 1.8em;
+}
+
+.modal-content p {
+  margin-bottom: 25px;
+  font-size: 1.1em;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+}
+
+/* Basic button styles (if not globally defined) */
+.secondary-btn,
+.danger-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.secondary-btn {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.secondary-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.danger-btn {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.danger-btn:hover {
+  background-color: #b71c1c;
+}

@@ -84,9 +84,8 @@ import { Pattern } from '../models/bingo.model';
   ],
 })
 export class ShowPatternModalComponent {
-  @Input() pattern: Pattern | null = null; // Input to receive the pattern to display
-  @Output() close = new EventEmitter<void>(); // Emits when the modal should close
-
+  @Input() pattern: Pattern | null = null;
+  @Output() close = new EventEmitter<void>();
   onClose(): void {
     this.close.emit();
   }

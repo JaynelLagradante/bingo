@@ -4,7 +4,7 @@ import { BingoStateService } from '../state/bingo-state.service';
 @Component({
   selector: 'app-number-display',
   template: `
-    <div class="display-container" *ngIf="availableNumbers.length < 75 || getLetter()">
+    <div class="display-container" *ngIf="calledNumbers.length > 0 || getLetter()">
       <div class="last-number-display" [class.exciting]="isCalling">
         <div class="bingo-call">
           <span class="bingo-letter">{{ getLetter() }}</span>
@@ -85,11 +85,13 @@ export class NumberDisplayComponent implements OnChanges, OnDestroy {
   @Input() isCalling: boolean = false;
   flickerNumber: number | null = null;
   private flickerInterval: any;
-  public availableNumbers: number[] = [];
+  private availableNumbers: number[] = [];
+  public calledNumbers: { number: number; letter: string }[] = [];
 
   constructor(private bingoStateService: BingoStateService) {
     this.bingoStateService.state$.subscribe(state => {
       this.availableNumbers = state ? state.availableNumbers : [];
+      this.calledNumbers = state ? state.calledNumbers : [];
     });
   }
 

@@ -7,6 +7,7 @@ import { BingoBoardComponent } from './bingo-board/bingo-board.component';
 import { NumberDisplayComponent } from './number-display/number-display.component';
 import { PatternModalComponent } from './pattern-modal/pattern-modal.component';
 import { ShowPatternModalComponent } from './show-pattern-modal/show-pattern-modal.component';
+import { ResetModalComponent } from './reset-modal/reset-modal.component';
 
 @NgModule({
   declarations: [
@@ -15,6 +16,7 @@ import { ShowPatternModalComponent } from './show-pattern-modal/show-pattern-mod
     NumberDisplayComponent,
     PatternModalComponent,
     ShowPatternModalComponent,
+    ResetModalComponent,
   ],
   imports: [BrowserModule, AppRoutingModule],
   providers: [],

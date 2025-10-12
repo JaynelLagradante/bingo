@@ -108,7 +108,6 @@ export class BingoStateService {
   }
 
   resetGame(): void {
-    if (!confirm('Are you sure you want to reset the game? This action will clear all history.')) return;
     this.undoStack = [];
     this.redoStack = [];
     this.setState(this.getInitialState(), false);
@@ -136,6 +135,7 @@ export class BingoStateService {
   canUndo(): boolean {
     return this.undoStack.length > 0;
   }
+
   canRedo(): boolean {
     return this.redoStack.length > 0;
   }

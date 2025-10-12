@@ -54,7 +54,7 @@
             #nextButton
             (click)="callNext()"
             (keydown.enter)="callNext()"
-            tabindex="0" 
+            tabindex="0"
             [disabled]="isCalling || !(bingoState$ | async)?.availableNumbers?.length"
           >
             Draw
@@ -78,3 +78,6 @@
   (close)="hideShowSelectedPatternModal()"
 >
 </app-show-pattern-modal>
+
+<app-reset-modal *ngIf="isResetModalVisible" (confirm)="confirmResetGame()" (cancel)="cancelResetGame()">
+</app-reset-modal>

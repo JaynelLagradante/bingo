@@ -17,15 +17,12 @@ export class SpeechService {
   private readonly lang = 'en-US';
 
   private currentAudio: HTMLAudioElement | null = null;
-  private _volume: number = 1; // Default volume for audio playback
 
   constructor() {
     // this.synth = window.speechSynthesis;
-
     // if (this.synth.onvoiceschanged !== undefined) {
     //   this.synth.onvoiceschanged = () => this.setVoice();
     // }
-
     // if (this.synth.getVoices().length > 0) {
     //   this.setVoice();
     // }
@@ -75,7 +72,7 @@ export class SpeechService {
 
   // speakRecording(text: string): void {
   //   if (!this.isAudioEnabledSubject.value) {
-  //     return; 
+  //     return;
   //   }
 
   //   const parts = text.split('.').map(s => s.trim());
@@ -90,7 +87,7 @@ export class SpeechService {
   //   const audioPath = `assets/sounds/${filename}`;
   //   if (this.currentAudio) {
   //       this.currentAudio.pause();
-  //       this.currentAudio = null; 
+  //       this.currentAudio = null;
   //   }
 
   //   this.currentAudio = new Audio(audioPath);
@@ -101,7 +98,7 @@ export class SpeechService {
   //   });
   // }
 
-  speakRecording(text: string,  onAudioEnd?: () => void): void {
+  speakRecording(text: string, onAudioEnd?: () => void): void {
     if (!this.isAudioEnabledSubject.value) {
       return;
     }
@@ -117,30 +114,30 @@ export class SpeechService {
     }
     const audioPath = `assets/sounds/${filename}`;
 
-    console.log(audioPath)
+    console.log(audioPath);
     if (!this.currentAudio) {
-        this.currentAudio = new Audio();
+      this.currentAudio = new Audio();
     }
-    
+
     this.currentAudio.pause();
-    this.currentAudio.currentTime = 0; 
+    this.currentAudio.currentTime = 0;
     this.currentAudio.src = audioPath;
     this.currentAudio.volume = 1;
 
     if (onAudioEnd) {
-        const removeListener = () => {
-            onAudioEnd();
-            this.currentAudio?.removeEventListener('ended', removeListener);
-        };
-        this.currentAudio.addEventListener('ended', removeListener);
+      const removeListener = () => {
+        onAudioEnd();
+        this.currentAudio?.removeEventListener('ended', removeListener);
+      };
+      this.currentAudio.addEventListener('ended', removeListener);
     }
 
     this.currentAudio.play().catch(error => {
-        console.error(`Error playing audio file: ${audioPath}`, error);
+      console.error(`Error playing audio file: ${audioPath}`, error);
 
-        if (onAudioEnd) {
-            onAudioEnd();
-        }
+      if (onAudioEnd) {
+        onAudioEnd();
+      }
     });
   }
 }
