@@ -12,7 +12,7 @@
         </div> -->
 
         <div class="control-group right-controls">
-          <button class="info-btn icon-btn" (click)="toggleAudio()">
+          <!-- <button class="info-btn icon-btn" (click)="toggleAudio()">
             <img
               [src]="
                 (isAudioEnabled$ | async)
@@ -22,7 +22,7 @@
               alt="Toggle Audio"
               class="icon"
             />
-          </button>
+          </button> -->
           <button class="danger-btn icon-btn" (click)="resetGame()">
             <img [src]="'assets/icons/reset-svgrepo-com.svg'" alt="Reset" class="icon" />
           </button>
@@ -55,7 +55,7 @@
             (click)="callNext()"
             (keydown.enter)="callNext()"
             tabindex="0"
-            [disabled]="isCalling || !(bingoState$ | async)?.availableNumbers?.length"
+            [disabled]="!enableNextButton || !(bingoState$ | async)?.availableNumbers?.length"
           >
             Draw
           </button>

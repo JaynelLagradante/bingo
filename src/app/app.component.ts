@@ -24,6 +24,7 @@ export class AppComponent implements OnDestroy {
   isResetModalVisible = false;
   private _volume: number = 1;
   private shuffleAudio: HTMLAudioElement;
+  enableNextButton = true;
 
   constructor(
     public bingoStateService: BingoStateService,
@@ -48,6 +49,7 @@ export class AppComponent implements OnDestroy {
     if (this.isCalling) return;
     // this.unlockAudioIfNecessary();
     this.isCalling = true;
+    this.enableNextButton = false;
 
     const minDelay = 1000;
     const maxDelay = 2000;
@@ -60,6 +62,7 @@ export class AppComponent implements OnDestroy {
       this.shuffleAudio.currentTime = 0;
       this.bingoStateService.callNextNumber(() => {
         this.isCalling = false;
+        this.enableNextButton = true;
         this.focusNextButton();
       });
       this.isCalling = false;
@@ -67,9 +70,11 @@ export class AppComponent implements OnDestroy {
   }
 
   focusNextButton(): void {
-    if (this.nextButton && this.nextButton.nativeElement) {
-      this.nextButton.nativeElement.focus();
-    }
+    setTimeout(() => {
+      if (this.nextButton && this.nextButton.nativeElement) {
+        this.nextButton.nativeElement.focus();
+      }
+    }, 100);
   }
 
   showResetModal(): void {
