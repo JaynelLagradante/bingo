@@ -1,0 +1,63 @@
+name: Deploy Bingo to GitHub Pages
+
+on:
+  push:
+    branches: ['master']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Angular app
+        run: npx ng build --configuration production --base-href /bingo/
+
+      - name: Set output directory and SPA fallback
+        run: |
+          if [ -d "dist/bingo/browser" ]; then
+            OUT="dist/bingo/browser"
+          elif [ -d "dist/bingo" ]; then
+            OUT="dist/bingo"
+          else
+            OUT=$(dirname "$(find dist -name 'index.html' | head -n 1)")
+          fi
+          cp "$OUT/index.html" "$OUT/404.html"
+          echo "Detected output directory: $OUT"
+          echo "DIST_DIR=$OUT" >> "$GITHUB_ENV"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ env.DIST_DIR }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
