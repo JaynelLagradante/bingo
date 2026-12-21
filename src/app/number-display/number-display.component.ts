@@ -20,11 +20,10 @@ import { BingoStateService } from '../state/bingo-state.service';
         text-align: center;
       }
       .last-number-display {
+        width: 90%;
         display: inline-block;
-        border: 5px solid #122385ff;
         padding: 10px 20px;
         border-radius: 10px;
-        background-color: #e8eaf6;
         transition: all 0.3s ease;
         min-width: 250px; /* Ensure space for the large number */
         min-height: 170px;
